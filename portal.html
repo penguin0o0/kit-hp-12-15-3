@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIT WV HP 更新用ポータル（部員専用）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0a0a0a'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-neutral-50 text-ink font-sans antialiased">
+
+    <!-- =========================================================
+         【初期デフォルトURL設定エリア】
+         portal-config.json が見つからない場合の予備（フォールバック）設定です。
+         ========================================================= -->
+    <script>
+        window.DEFAULT_PORTAL_CONFIG = {
+            // リポジトリ情報（GitHubの編集ページへワンクリックで飛ぶために使用）
+            githubRepoUrl: "https://github.com/penguin0o0/WV-HP-test-2",
+            githubBranch: "main",
+            configFileName: "portal-config.json",
+
+            // ① NEWS投稿用GoogleフォームのURL
+            newsFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScAdpzmWFKr42JGhLfWzxhaCwbt5eI0UXPwanAZ3RM7yQgeLg/viewform",
+            // ② ギャラリー追加用GoogleフォームのURL
+            galleryFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe9rWiP3wROn-KqqbDCJBj7nt3_F8BNqi2Y_xUI4wpeV8GywQ/viewform",
+            // ③ 初回ポップアップ用GoogleフォームのURL
+            popupFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScrjbYkRCIKId_rUDAQVCC__ItJp20GWxpVeykBo2gfcA2pWw/viewform",
+            // ④ 管理用Googleスプレッドシート（複数登録可能・selectedでHP反映対象を選択）
+            spreadsheets: [
+                {
+                    name: "NEWS・ギャラリー共通スプレッドシート",
+                    url: "https://docs.google.com/spreadsheets/d/1Ta92JecFUIiY1xyOhaksNAnyel1cgSDHK-5JPuJz9Xo/edit?gid=2095578638#gid=2095578638",
+                    selected: true
+                }
+            ]
+        };
+    </script>
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-neutral-200 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <div>
+                <p class="text-[10px] tracking-widest text-neutral-500 uppercase">KIT WANDERVOGEL CLUB — ADMIN PORTAL</p>
+                <h1 class="text-sm sm:text-base font-serif font-bold tracking-wider">公式HP 更新用ポータル（部員専用）</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <nav class="hidden md:flex items-center gap-4 text-xs text-neutral-600 mr-2">
+                    <a href="#section-update" class="hover:text-ink transition-colors">1. HP更新</a>
+                    <a href="#section-trouble" class="hover:text-ink transition-colors">2. トラブル対応・URL設定</a>
+                </nav>
+                <a id="header-hp-link" href="./index.html" class="text-xs border border-ink px-3.5 py-1.5 hover:bg-ink hover:text-white transition-colors shrink-0">
+                    公式HPを見る ↗
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-12">
+
+        <!-- =========================================================
+             第一セクション：HPを更新する
+             ========================================================= -->
+        <section id="section-update" class="space-y-6">
+            <div class="border-l-4 border-ink pl-4">
+                <span class="text-[10px] tracking-widest text-neutral-500 uppercase block">SECTION 01</span>
+                <h2 class="text-xl font-serif font-bold mt-0.5">1. HPを更新する</h2>
+            </div>
+
+            <!-- 投稿フォームカード3枚 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- NEWS更新カード -->
+                <div class="bg-white border border-neutral-200 p-6 flex flex-col justify-between shadow-2xs hover:border-neutral-400 transition-colors">
+                    <div>
+                        <span class="inline-block text-[10px] tracking-widest bg-ink text-white px-2.5 py-0.5 mb-3">NEWS &amp; TOPICS</span>
+                        <h3 class="text-base font-serif font-semibold mb-2">お知らせ（NEWS）を投稿する</h3>
+                        <p class="text-xs text-neutral-600 leading-relaxed mb-4">
+                            トップ画像すぐ下の「お知らせ / NEWS」欄に日付とタイトルを掲載します。
+                        </p>
+                        <ul class="text-xs text-neutral-700 space-y-1.5 bg-neutral-50 p-3.5 border border-neutral-100 mb-4">
+                            <li><strong>① タイトル：</strong>記事の見出し</li>
+                            <li><strong>② 詳細：</strong>本文（クリック後の詳細画面）</li>
+                            <li><strong>③ 写真：</strong>最大4枚までアップロード可</li>
+                            <li><strong>④ 掲載日：</strong>未来の日付で予約投稿可</li>
+                        </ul>
+                        <p class="text-[11px] text-neutral-500 leading-relaxed mb-5">
+                            ※掲載日から<strong>30日</strong>で自動非表示になり、<strong>5件ごと</strong>のページ切替で表示されます。
+                        </p>
+                    </div>
+                    <a id="btn-open-news-form" href="https://docs.google.com/forms/d/e/1FAIpQLScAdpzmWFKr42JGhLfWzxhaCwbt5eI0UXPwanAZ3RM7yQgeLg/viewform" target="_blank" rel="noopener noreferrer"
+                       class="w-full text-center bg-ink text-white text-xs tracking-wider py-3 font-medium hover:opacity-85 transition-opacity">
+                        NEWS投稿フォームを開く ↗
+                    </a>
+                </div>
+
+                <!-- ギャラリー更新カード -->
+                <div class="bg-white border border-neutral-200 p-6 flex flex-col justify-between shadow-2xs hover:border-neutral-400 transition-colors">
+                    <div>
+                        <span class="inline-block text-[10px] tracking-widest border border-ink text-ink px-2.5 py-0.5 mb-3">ACTIVITY GALLERY</span>
+                        <h3 class="text-base font-serif font-semibold mb-2">ギャラリーに写真を追加する</h3>
+                        <p class="text-xs text-neutral-600 leading-relaxed mb-4">
+                            新しい投稿が左上から順に3列グリッドで並びます（34枚ごとにページ切替）。
+                        </p>
+                        <ul class="text-xs text-neutral-700 space-y-1.5 bg-neutral-50 p-3.5 border border-neutral-100 mb-4">
+                            <li><strong>① 場所：</strong>例：六甲山，台北</li>
+                            <li><strong>② 説明用：</strong><code class="bg-white px-1 border border-neutral-200">#日帰り登山</code> 等を複数選択</li>
+                            <li><strong>③ 写真：</strong>1枚アップロード</li>
+                            <li class="text-neutral-500">※クリックで下に場所と#タグを表示</li>
+                        </ul>
+                    </div>
+                    <a id="btn-open-gallery-form" href="https://docs.google.com/forms/d/e/1FAIpQLSe9rWiP3wROn-KqqbDCJBj7nt3_F8BNqi2Y_xUI4wpeV8GywQ/viewform" target="_blank" rel="noopener noreferrer"
+                       class="w-full text-center border border-ink text-ink text-xs tracking-wider py-3 font-medium hover:bg-ink hover:text-white transition-colors">
+                        ギャラリー投稿フォームを開く ↗
+                    </a>
+                </div>
+
+                <!-- 初回アクセス時ポップアップカード -->
+                <div class="bg-white border border-neutral-200 p-6 flex flex-col justify-between shadow-2xs hover:border-neutral-400 transition-colors">
+                    <div>
+                        <span class="inline-block text-[10px] tracking-widest bg-neutral-800 text-white px-2.5 py-0.5 mb-3">WELCOME POPUP</span>
+                        <h3 class="text-base font-serif font-semibold mb-2">初回ポップアップを掲載する</h3>
+                        <p class="text-xs text-neutral-600 leading-relaxed mb-4">
+                            新歓や重要なお知らせなど、HPを開いた最初に自動でポップアップ表示します。
+                        </p>
+                        <ul class="text-xs text-neutral-700 space-y-1.5 bg-neutral-50 p-3.5 border border-neutral-100 mb-4">
+                            <li><strong>① 期限：</strong>この日付まで自動表示</li>
+                            <li><strong>② タイトル：</strong>ポップアップの見出し</li>
+                            <li><strong>③ 詳細：</strong>案内文</li>
+                            <li><strong>④ URL：</strong>リンク先（任意）</li>
+                            <li><strong>⑤ 写真：</strong>1枚（任意）</li>
+                        </ul>
+                        <p class="text-[11px] text-neutral-500 leading-relaxed mb-5">
+                            ※期限を過ぎると自動で表示されなくなります。
+                        </p>
+                    </div>
+                    <a id="btn-open-popup-form" href="https://docs.google.com/forms/d/e/1FAIpQLScrjbYkRCIKId_rUDAQVCC__ItJp20GWxpVeykBo2gfcA2pWw/viewform" target="_blank" rel="noopener noreferrer"
+                       class="w-full text-center border border-ink text-ink text-xs tracking-wider py-3 font-medium hover:bg-ink hover:text-white transition-colors">
+                        ポップアップフォームを開く ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- 管理用スプレッドシート一覧 -->
+            <div class="bg-white border border-neutral-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs">
+                <div>
+                    <span class="font-semibold text-ink block">管理用スプレッドシート</span>
+                    <span class="text-[11px] text-neutral-500">投稿内容の修正や削除はスプレッドシートの行を直接編集してください</span>
+                </div>
+                <div id="spreadsheet-links-list" class="flex flex-wrap gap-2">
+                    <!-- JSで登録済みのスプレッドシートボタンが並びます -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             第二セクション：トラブルシューティング＆再構築設定
+             ========================================================= -->
+        <section id="section-trouble" class="space-y-6">
+            <div class="border-l-4 border-ink pl-4">
+                <span class="text-[10px] tracking-widest text-neutral-500 uppercase block">SECTION 02</span>
+                <h2 class="text-xl font-serif font-bold mt-0.5">2. トラブルシューティング（困ったとき・代替わり用）</h2>
+            </div>
+
+            <!-- よくあるトラブルケース一覧 -->
+            <div class="space-y-3 text-xs">
+                <!-- ① 間違えて送信してしまった -->
+                <div class="bg-white border border-neutral-200 shadow-2xs">
+                    <button type="button" onclick="toggleTroubleCase('case-01', this)" aria-expanded="false"
+                            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-neutral-50 transition-colors">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-ink text-white text-[10px] font-bold px-2 py-0.5 shrink-0">CASE 01</span>
+                            <h3 class="font-serif font-bold text-sm text-ink">間違えて送信してしまった・内容を直したい</h3>
+                        </div>
+                        <span class="case-icon text-neutral-600 text-lg font-light ml-4 shrink-0">＋</span>
+                    </button>
+                    <div id="case-01" class="hidden border-t border-neutral-100 px-5 py-5 text-neutral-600 leading-relaxed bg-neutral-50/40">
+                        <p>
+                            <strong>スプレッドシートから直接行を削除・修正してください！</strong><br>
+                            セクション1の「管理用スプレッドシート」を開き、消したい投稿の<strong>行番号を右クリック ＞「行を削除」</strong>すればHPからも即座に消えます（文字の打ち間違いもセルを直接書き換えればOK）。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ② 投稿したのにHPに反映されない・写真が出ない -->
+                <div class="bg-white border border-neutral-200 shadow-2xs">
+                    <button type="button" onclick="toggleTroubleCase('case-02', this)" aria-expanded="false"
+                            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-neutral-50 transition-colors">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-ink text-white text-[10px] font-bold px-2 py-0.5 shrink-0">CASE 02</span>
+                            <h3 class="font-serif font-bold text-sm text-ink">投稿したのにHPに出ない・写真が表示されない</h3>
+                        </div>
+                        <span class="case-icon text-neutral-600 text-lg font-light ml-4 shrink-0">＋</span>
+                    </button>
+                    <div id="case-02" class="hidden border-t border-neutral-100 px-5 py-5 text-neutral-600 leading-relaxed bg-neutral-50/40">
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>反映待ち：</strong>ページを再読み込み（スーパーリロード）してみてください。</li>
+                            <li><strong>予約投稿：</strong>NEWSの日付を未来日にしていると、その日まで表示されません。</li>
+                            <li><strong>共有設定ミス：</strong>シートと画像保存フォルダの共有が<strong>「リンクを知っている全員（閲覧者）」</strong>になっているか確認してください。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ③ フォームが動かなくなった（手順＋フォームURL変更を統合） -->
+                <div class="bg-white border border-neutral-200 shadow-2xs">
+                    <button type="button" onclick="toggleTroubleCase('case-03', this)" aria-expanded="false"
+                            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-neutral-50 transition-colors">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-ink text-white text-[10px] font-bold px-2 py-0.5 shrink-0">CASE 03</span>
+                            <h3 class="font-serif font-bold text-sm text-ink">フォームが動かなくなった・容量がいっぱい（フォームURL変更）</h3>
+                        </div>
+                        <span class="case-icon text-neutral-600 text-lg font-light ml-4 shrink-0">＋</span>
+                    </button>
+                    <div id="case-03" class="hidden border-t border-neutral-100 px-5 sm:px-6 py-5 sm:py-6 space-y-5 text-neutral-700 leading-relaxed bg-neutral-50/40">
+                        <ol class="space-y-1.5 list-decimal pl-4">
+                            <li>Googleフォームを新しく作り直す（または既存の質問をコピー）</li>
+                            <li>フォームの「回答」タブ ＞ <strong>「スプレッドシートにリンク」</strong>で既存シート（シート名を <code class="bg-white border border-neutral-200 px-1">NEWS</code> / <code class="bg-white border border-neutral-200 px-1">GARALY</code> / <code class="bg-white border border-neutral-200 px-1">POPUP</code> に変更）へ繋ぐ</li>
+                            <li>下の欄に新しいフォームURLを貼って「反映用JSONを生成」し、GitHubの <code class="bg-white border border-neutral-200 px-1">portal-config.json</code> に貼り付けて保存する</li>
+                        </ol>
+
+                        <!-- フォームURL変更パネル（CASE 03 直結） -->
+                        <div class="bg-white border border-neutral-200 p-4 sm:p-5 space-y-4">
+                            <h4 class="text-sm font-serif font-semibold text-ink border-b border-neutral-200 pb-2">各種Googleフォームの回答用URL変更</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block font-semibold mb-1.5">NEWS投稿用フォームURL</label>
+                                    <input type="url" id="input-news-form-url" oninput="syncFormUrlInputs('news', this.value)"
+                                           placeholder="https://docs.google.com/forms/d/e/..."
+                                           class="w-full border border-neutral-300 px-3 py-2 focus:border-ink focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold mb-1.5">ギャラリー投稿用フォームURL</label>
+                                    <input type="url" id="input-gallery-form-url" oninput="syncFormUrlInputs('gallery', this.value)"
+                                           placeholder="https://docs.google.com/forms/d/e/..."
+                                           class="w-full border border-neutral-300 px-3 py-2 focus:border-ink focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold mb-1.5">ポップアップ投稿用フォームURL</label>
+                                    <input type="url" id="input-popup-form-url" oninput="syncFormUrlInputs('popup', this.value)"
+                                           placeholder="https://docs.google.com/forms/d/e/..."
+                                           class="w-full border border-neutral-300 px-3 py-2 focus:border-ink focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neutral-100">
+                                <button type="button" onclick="resetPortalUrls()" class="text-[11px] text-neutral-500 underline hover:text-ink">
+                                    初期設定のURLに戻す
+                                </button>
+                                <div class="flex items-center gap-3">
+                                    <span class="url-save-msg text-xs text-emerald-700 font-medium hidden">下のJSONを更新しました！</span>
+                                    <button type="button" onclick="saveAndGenerateConfig()"
+                                            class="bg-ink text-white text-xs px-5 py-2 font-medium hover:opacity-85 transition-opacity">
+                                        URLを反映＆JSONを生成する
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ④ スプレッドシートが動かなくなった・代替わり（GAS再構築手順＋シート＆URL設定を完全統合） -->
+                <div class="bg-white border border-neutral-200 shadow-2xs">
+                    <button type="button" onclick="toggleTroubleCase('case-04', this)" aria-expanded="false"
+                            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-neutral-50 transition-colors">
+                        <div class="flex items-center gap-2.5">
+                            <span class="bg-ink text-white text-[10px] font-bold px-2 py-0.5 shrink-0">CASE 04</span>
+                            <h3 class="font-serif font-bold text-sm text-ink">スプレッドシートが動かなくなった・アカウントを変更したい</h3>
+                        </div>
+                        <span class="case-icon text-neutral-600 text-lg font-light ml-4 shrink-0">＋</span>
+                    </button>
+                    <div id="case-04" class="hidden border-t border-neutral-100 px-5 sm:px-6 py-6 space-y-6 text-neutral-700 leading-relaxed bg-neutral-50/40">
+                        <!-- 全体の流れガイド（超簡潔4ステップ） -->
+                        <div class="bg-white border border-ink p-4 sm:p-5 space-y-2.5">
+                            <h4 class="font-serif font-semibold text-ink text-sm">再構築の4ステップ（所要時間：約10分・年次メンテ不要）</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-1 text-[11px]">
+                                <div class="bg-neutral-50 border border-neutral-200 p-3">
+                                    <span class="font-bold text-ink block mb-1">STEP 1：一括作成</span>
+                                    新シートを作り、下のGAS①を実行してフォーム3つを自動生成
+                                </div>
+                                <div class="bg-neutral-50 border border-neutral-200 p-3">
+                                    <span class="font-bold text-ink block mb-1">STEP 2：フォーム設定</span>
+                                    フォームの写真欄をアップロードに変更し、共有設定を全員閲覧可に
+                                </div>
+                                <div class="bg-neutral-50 border border-neutral-200 p-3">
+                                    <span class="font-bold text-ink block mb-1">STEP 3：自動メンテ設定</span>
+                                    下のGAS②を貼り付け、トリガー2つを設定して画像自動公開＆整理を有効化
+                                </div>
+                                <div class="bg-neutral-50 border border-neutral-200 p-3">
+                                    <span class="font-bold text-ink block mb-1">STEP 4：GitHubへ貼付</span>
+                                    下の設定生成ツールに新URLを入れ、生成JSONをGitHubにコピペして完了
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 権限許可時の「安全ではないページ」突破ガイド -->
+                        <div class="bg-amber-50/70 border border-amber-300 p-4 sm:p-5 space-y-1.5">
+                            <h4 class="font-serif font-semibold text-ink text-sm">⚠️ コード実行時に「Google で確認されていません」と出たとき</h4>
+                            <p>
+                                自作プログラム実行時に出る警告です。<strong>「詳細」＞「（プロジェクト名）に移動（安全ではないページ）」＞「許可」</strong>の順に進んでください。
+                            </p>
+                        </div>
+
+                        <!-- ① 3フォーム自動生成GAS -->
+                        <div class="bg-white border border-neutral-200 p-4 sm:p-5 space-y-3">
+                            <h4 class="font-serif font-semibold text-ink text-sm">コード①：3つのフォーム＆シートを自動生成するコード</h4>
+                            <p>
+                                新しいスプレッドシートの<strong>「拡張機能 ＞ Apps Script」</strong>に貼り付けて<strong>保存＞「実行」</strong>を押します。完了後、各フォームの「写真」項目を手動で<strong>「ファイルのアップロード」</strong>に変更し、シートを<strong>「リンクを知っている全員（閲覧者）」</strong>にしてください。
+                            </p>
+                            <div class="relative pt-1">
+                                <button type="button" onclick="copyCodeBlock('gas-makeform-code-block', this, 'GAS①をコピー')"
+                                        class="absolute right-3 top-4 bg-white border border-neutral-300 px-3 py-1 text-[11px] hover:bg-ink hover:text-white transition-colors">
+                                    GAS①をコピー
+                                </button>
+                                <pre id="gas-makeform-code-block" class="bg-neutral-900 text-neutral-100 p-4 pt-11 overflow-x-auto max-h-64 text-[11px] leading-relaxed font-mono">/**
+ * 3つのGoogleフォームを自動生成し、スプレッドシートのシート名とURL一覧を自動整理するスクリプト
+ */
+function createWvhpForms() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  const NEWS_FORM_TITLE = '【WVHP】ニュース記事の投稿・予約フォーム';
+  const NEWS_SHEET_NAME = 'NEWS';
+
+  const GALLERY_FORM_TITLE = '【WVHP】ギャラリー写真の追加フォーム';
+  const GALLERY_SHEET_NAME = 'GARALY';
+
+  const POPUP_FORM_TITLE = '【WVHP】ポップアップ投稿フォーム';
+  const POPUP_SHEET_NAME = 'POPUP';
+
+  // 1. ニュース更新用フォームの作成
+  const newsForm = FormApp.create(NEWS_FORM_TITLE);
+  newsForm.setTitle(NEWS_FORM_TITLE);
+  newsForm.setDescription('ホームページのニュース記事を更新・予約投稿するためのフォームです。');
+  newsForm.addTextItem().setTitle('タイトル').setHelpText('ニュースの記事のタイトルを入力する（例：富士山登山に行きました！）').setRequired(true);
+  newsForm.addParagraphTextItem().setTitle('詳細').setHelpText('記事の本文を記入する（例：8/19第一陣が富士山登頂しました！天気が良くて最高でした！）').setRequired(true);
+  newsForm.addTextItem().setTitle('写真（※手動で「ファイルのアップロード」に変更してください）').setHelpText('画像を5枚まで追加できる。（フォーム編集画面で項目タイプを「ファイルのアップロード」に変更し、最大ファイル数5・画像のみに設定してください）').setRequired(false);
+  newsForm.addDateItem().setTitle('日付').setHelpText('未来の日付→予約投稿 / 過去の日付→その日付に投稿されたことに / 何も入力しない→即座に投稿').setRequired(false);
+
+  newsForm.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+  SpreadsheetApp.flush();
+  Utilities.sleep(2000);
+  renameLatestFormSheet(ss, NEWS_SHEET_NAME);
+
+  // 2. ギャラリー追加用フォームの作成
+  const galleryForm = FormApp.create(GALLERY_FORM_TITLE);
+  galleryForm.setTitle(GALLERY_FORM_TITLE);
+  galleryForm.setDescription('ホームページのギャラリーに写真を追加するためのフォームです。');
+  galleryForm.addTextItem().setTitle('場所').setHelpText('撮影場所や山名を入力してください（例：富士山🗻、フランクフルト🇩🇪）').setRequired(true);
+  galleryForm.addCheckboxItem().setTitle('説明用').setHelpText('該当するタグを選択してください（複数選択可）').setChoiceValues([
+    '#日帰り登山', '#登山', '#絶景', '#遠征・合宿', '#国内遠征', '#海外遠征', '#山小屋', '#新歓', '#学祭', '#山ごはん', '#OB・OGさん'
+  ]).setRequired(false);
+  galleryForm.addTextItem().setTitle('写真（※手動で「ファイルのアップロード」に変更してください）').setHelpText('写真1枚（フォーム編集画面で項目タイプを「ファイルのアップロード」に変更し、最大ファイル数1・画像のみに設定してください）').setRequired(false);
+
+  galleryForm.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+  SpreadsheetApp.flush();
+  Utilities.sleep(2000);
+  renameLatestFormSheet(ss, GALLERY_SHEET_NAME);
+
+  // 3. ポップアップ投稿用フォームの作成
+  const popupForm = FormApp.create(POPUP_FORM_TITLE);
+  popupForm.setTitle(POPUP_FORM_TITLE);
+  popupForm.setDescription('トップページに表示するお知らせポップアップを投稿するためのフォームです。');
+  popupForm.addDateItem().setTitle('表示期限').setHelpText('ポップアップを表示する最終日を指定してください').setRequired(true);
+  popupForm.addTextItem().setTitle('タイトル').setRequired(true);
+  popupForm.addParagraphTextItem().setTitle('簡単な説明').setRequired(true);
+  popupForm.addTextItem().setTitle('URL').setHelpText('詳細ページや外部リンクがあれば入力してください').setRequired(false);
+  popupForm.addTextItem().setTitle('参考画像（※手動で「ファイルのアップロード」に変更してください）').setHelpText('画像を5枚まで追加できる。（フォーム編集画面で項目タイプを「ファイルのアップロード」に変更し、最大ファイル数5・画像のみに設定してください）').setRequired(false);
+
+  popupForm.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+  SpreadsheetApp.flush();
+  Utilities.sleep(2000);
+  renameLatestFormSheet(ss, POPUP_SHEET_NAME);
+
+  // 4. URL一覧シートを作成
+  const infoSheetName = 'フォーム管理URL';
+  const oldInfoSheet = ss.getSheetByName(infoSheetName);
+  if (oldInfoSheet) ss.deleteSheet(oldInfoSheet);
+  const infoSheet = ss.insertSheet(infoSheetName, 0);
+
+  const data = [
+    ['フォーム名', '対応する回答シート', '回答用URL（共有・投稿用）', '編集用URL（管理者用）', '設定メモ'],
+    [NEWS_FORM_TITLE, NEWS_SHEET_NAME, newsForm.getPublishedUrl(), newsForm.getEditUrl(), '「写真」項目を「ファイルのアップロード（最大5・画像）」に変更してください'],
+    [GALLERY_FORM_TITLE, GALLERY_SHEET_NAME, galleryForm.getPublishedUrl(), galleryForm.getEditUrl(), '「写真」項目を「ファイルのアップロード（最大1・画像）」に変更してください'],
+    [POPUP_FORM_TITLE, POPUP_SHEET_NAME, popupForm.getPublishedUrl(), popupForm.getEditUrl(), '「参考画像」項目を「ファイルのアップロード（最大5・画像）」に変更してください']
+  ];
+
+  infoSheet.getRange(1, 1, data.length, data[0].length).setValues(data);
+  infoSheet.getRange(1, 1, 1, 5).setBackground('#4a86e8').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
+  infoSheet.getRange(2, 1, 3, 5).setVerticalAlignment('middle').setWrap(true);
+  infoSheet.getRange(1, 1, 4, 5).setBorder(true, true, true, true, true, true);
+  infoSheet.setColumnWidth(1, 260);
+  infoSheet.setColumnWidth(2, 160);
+  infoSheet.setColumnWidth(3, 330);
+  infoSheet.setColumnWidth(4, 330);
+  infoSheet.setColumnWidth(5, 350);
+  infoSheet.setRowHeights(2, 3, 45);
+  SpreadsheetApp.flush();
+
+  SpreadsheetApp.getUi().alert(
+    'フォームとシートの作成が完了しました！\n\n' +
+    '・管理シート：「フォーム管理URL」\n' +
+    '・回答シート：「' + NEWS_SHEET_NAME + '」「' + GALLERY_SHEET_NAME + '」「' + POPUP_SHEET_NAME + '」'
+  );
+}
+
+function renameLatestFormSheet(ss, newName) {
+  const sheets = ss.getSheets();
+  for (let i = 0; i &lt; sheets.length; i++) {
+    const name = sheets[i].getName();
+    if (name.indexOf('フォームの回答') === 0) {
+      if (ss.getSheetByName(newName)) {
+        const timestamp = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'MMdd_HHmm');
+        sheets[i].setName(newName + '_' + timestamp);
+      } else {
+        sheets[i].setName(newName);
+      }
+      break;
+    }
+  }
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- ② 記事・ポップアップ・ギャラリー自動整理GAS -->
+                        <div class="bg-white border border-neutral-200 p-4 sm:p-5 space-y-3">
+                            <h4 class="font-serif font-semibold text-ink text-sm">⚡ GAS②：画像自動公開＆期限切れ自動削除コード（トリガー2つ必須）</h4>
+                            <p>
+                                同じく<strong>Apps Script</strong>に貼り付けて保存（💾）し、左メニューの<strong>「時計アイコン（トリガー）」</strong>から以下2つを追加します：
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>1時間おき定期掃除：</strong>関数 <code class="bg-neutral-100 px-1 font-bold">dailyAutoCleanup</code> ／ 時間主導型 ＞ 時間ベースのタイマー ＞ <strong>1時間おき</strong></li>
+                                <li><strong>投稿時の即時公開＆整理：</strong>関数 <code class="bg-neutral-100 px-1 font-bold">onFormSubmitCleanup</code> ／ スプレッドシートから ＞ <strong>フォーム送信時</strong></li>
+                            </ul>
+                            <div class="relative pt-1">
+                                <button type="button" onclick="copyCodeBlock('gas-maintenance-code-block', this, 'GAS②をコピー')"
+                                        class="absolute right-3 top-4 bg-white border border-neutral-300 px-3 py-1 text-[11px] hover:bg-ink hover:text-white transition-colors">
+                                    GAS②をコピー
+                                </button>
+                                <pre id="gas-maintenance-code-block" class="bg-neutral-900 text-neutral-100 p-4 pt-11 overflow-x-auto max-h-64 text-[11px] leading-relaxed font-mono">// ★設定エリア：各シートで「画像URL」が入っている列番号（A列=0, B列=1, C列=2, D列=3, E列=4, F列=5）
+const CONFIG = {
+  NEWS_IMAGE_COL: 3,    // NEWSシートの画像列（D列 = 3）
+  POPUP_IMAGE_COL: 5,   // POPUPシートの画像列（F列 = 5）
+  GALLERY_IMAGE_COL: 3  // GARALYシートの画像列（D列 = 3）
+};
+
+function dailyAutoCleanup() {
+  runWithLock(() =&gt; {
+    manageNewsLifecycle();
+    managePopupArchive();
+    manageGalleryLimit();
+  });
+}
+
+function onFormSubmitCleanup() {
+  runWithLock(() =&gt; {
+    renameUploadedFiles();
+    managePopupArchive();
+    manageGalleryLimit();
+  });
+}
+
+function runWithLock(taskFunction) {
+  const lock = LockService.getScriptLock();
+  if (lock.tryLock(15000)) {
+    try {
+      taskFunction();
+    } catch (e) {
+      Logger.log('自動整理中にエラーが発生しました: ' + e.toString());
+    } finally {
+      lock.releaseLock();
+    }
+  } else {
+    Logger.log('別の整理処理が実行中のため、今回の実行をスキップしました。');
+  }
+}
+
+function manageNewsLifecycle() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const MAIN_SHEET_NAME = 'NEWS';
+  const ARCHIVE_SHEET_NAME = '①ニュースアーカイブ';
+
+  const mainSheet = ss.getSheetByName(MAIN_SHEET_NAME);
+  if (!mainSheet) return;
+
+  let archiveSheet = ss.getSheetByName(ARCHIVE_SHEET_NAME);
+  if (!archiveSheet) {
+    archiveSheet = ss.insertSheet(ARCHIVE_SHEET_NAME);
+    const headers = mainSheet.getRange(1, 1, 1, mainSheet.getLastColumn()).getValues();
+    archiveSheet.getRange(1, 1, 1, headers[0].length).setValues(headers);
+    archiveSheet.setFrozenRows(1);
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+  const archiveLastRow = archiveSheet.getLastRow();
+  if (archiveLastRow &gt;= 2) {
+    const archiveData = archiveSheet.getRange(2, 1, archiveLastRow - 1, archiveSheet.getLastColumn()).getValues();
+    for (let i = archiveData.length - 1; i &gt;= 0; i--) {
+      const row = archiveData[i];
+      const targetDate = getArticleDate(row);
+      if (targetDate) {
+        const diffDays = Math.floor((today - targetDate) / MS_PER_DAY);
+        if (diffDays &gt;= 60) {
+          deleteDriveFilesFromCell(row[CONFIG.NEWS_IMAGE_COL]);
+          archiveSheet.deleteRow(i + 2);
+        }
+      }
+    }
+  }
+
+  const mainLastRow = mainSheet.getLastRow();
+  if (mainLastRow &gt;= 2) {
+    const mainData = mainSheet.getRange(2, 1, mainLastRow - 1, mainSheet.getLastColumn()).getValues();
+    for (let i = mainData.length - 1; i &gt;= 0; i--) {
+      const row = mainData[i];
+      const targetDate = getArticleDate(row);
+      if (targetDate) {
+        const diffDays = Math.floor((today - targetDate) / MS_PER_DAY);
+        if (diffDays &gt;= 30) {
+          archiveSheet.appendRow(row);
+          mainSheet.deleteRow(i + 2);
+        }
+      }
+    }
+  }
+}
+
+function managePopupArchive() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sourceSheetName = 'POPUP';
+  const archiveSheetName = '②POPUPアーカイブ';
+
+  const sourceSheet = ss.getSheetByName(sourceSheetName);
+  if (!sourceSheet) return;
+
+  let archiveSheet = ss.getSheetByName(archiveSheetName);
+  if (!archiveSheet) {
+    archiveSheet = ss.insertSheet(archiveSheetName);
+    const headers = sourceSheet.getRange(1, 1, 1, 6).getValues()[0];
+    headers.push('アーカイブ移動日時');
+    archiveSheet.appendRow(headers);
+  }
+
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  const lastRow = sourceSheet.getLastRow();
+  if (lastRow &gt;= 2) {
+    const values = sourceSheet.getRange(2, 1, lastRow - 1, 6).getValues();
+    let activeItems = [];
+    let rowsToArchive = [];
+
+    values.forEach((row, index) =&gt; {
+      const rowIndex = index + 2;
+      const timestamp = row[0] ? new Date(row[0]) : new Date(0);
+      const deadlineRaw = row[1];
+
+      let isExpired = false;
+      if (deadlineRaw) {
+        const deadline = new Date(deadlineRaw);
+        const deadlineNextDay = new Date(deadline.getFullYear(), deadline.getMonth(), deadline.getDate() + 1);
+        if (todayStart &gt;= deadlineNextDay) isExpired = true;
+      }
+
+      if (isExpired) {
+        rowsToArchive.push({ rowIndex, data: row });
+      } else {
+        activeItems.push({ rowIndex, timestamp, data: row });
+      }
+    });
+
+    if (activeItems.length &gt;= 2) {
+      activeItems.sort((a, b) =&gt; b.timestamp.getTime() - a.timestamp.getTime());
+      for (let i = 1; i &lt; activeItems.length; i++) {
+        rowsToArchive.push({ rowIndex: activeItems[i].rowIndex, data: activeItems[i].data });
+      }
+    }
+
+    if (rowsToArchive.length &gt; 0) {
+      rowsToArchive.sort((a, b) =&gt; a.rowIndex - b.rowIndex);
+      rowsToArchive.forEach(item =&gt; archiveSheet.appendRow([...item.data, now]));
+
+      rowsToArchive.sort((a, b) =&gt; b.rowIndex - a.rowIndex);
+      rowsToArchive.forEach(item =&gt; sourceSheet.deleteRow(item.rowIndex));
+    }
+  }
+
+  const archiveLastRow = archiveSheet.getLastRow();
+  if (archiveLastRow &gt;= 2) {
+    const archiveValues = archiveSheet.getRange(2, 1, archiveLastRow - 1, 7).getValues();
+    const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+
+    for (let i = archiveValues.length - 1; i &gt;= 0; i--) {
+      const archivedAtRaw = archiveValues[i][6];
+      if (archivedAtRaw) {
+        const archivedAt = new Date(archivedAtRaw);
+        if (now.getTime() - archivedAt.getTime() &gt;= thirtyDaysMs) {
+          deleteDriveFilesFromCell(archiveValues[i][CONFIG.POPUP_IMAGE_COL]);
+          archiveSheet.deleteRow(i + 2);
+        }
+      }
+    }
+  }
+}
+
+function manageGalleryLimit() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const gallerySheetName = 'GARALY';
+  const maxGalleryItems = 120;
+
+  const gallerySheet = ss.getSheetByName(gallerySheetName);
+  if (!gallerySheet) return;
+
+  const lastRow = gallerySheet.getLastRow();
+  const itemCount = lastRow - 1;
+  if (itemCount &lt;= maxGalleryItems) return;
+
+  const lastCol = gallerySheet.getLastColumn();
+  const values = gallerySheet.getRange(2, 1, itemCount, lastCol).getValues();
+
+  const items = values.map((row, index) =&gt; {
+    const rowIndex = index + 2;
+    const ts = row[0] ? new Date(row[0]).getTime() : 0;
+    return { rowIndex, ts, rowData: row };
+  });
+
+  items.sort((a, b) =&gt; (a.ts === b.ts ? a.rowIndex - b.rowIndex : a.ts - b.ts));
+
+  const targetsToDelete = items.slice(0, itemCount - maxGalleryItems);
+  targetsToDelete.sort((a, b) =&gt; b.rowIndex - a.rowIndex);
+  targetsToDelete.forEach(item =&gt; {
+    deleteDriveFilesFromCell(item.rowData[CONFIG.GALLERY_IMAGE_COL]);
+    gallerySheet.deleteRow(item.rowIndex);
+  });
+}
+
+function getArticleDate(row) {
+  let rawDate = row[4] ? row[4] : row[0];
+  if (!rawDate) return null;
+  const d = new Date(rawDate);
+  if (isNaN(d.getTime())) return null;
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function deleteDriveFilesFromCell(cellValue) {
+  if (!cellValue || typeof cellValue !== 'string') return;
+  cellValue.split(',').forEach(url =&gt; {
+    const match = url.trim().match(/[-\w]{25,}/);
+    if (match) {
+      try {
+        DriveApp.getFileById(match[0]).setTrashed(true);
+      } catch (e) {}
+    }
+  });
+}
+
+function renameUploadedFiles() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const targets = [
+    { sheetName: 'NEWS', prefix: 'news' },
+    { sheetName: 'POPUP', prefix: 'popup' },
+    { sheetName: 'GARALY', prefix: 'gallery' }
+  ];
+
+  targets.forEach(target =&gt; {
+    const sheet = ss.getSheetByName(target.sheetName);
+    if (!sheet) return;
+    const lastRow = sheet.getLastRow();
+    const lastCol = sheet.getLastColumn();
+    if (lastRow &lt; 2 || lastCol &lt; 1) return;
+
+    const values = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+    values.forEach((row, rowIdx) =&gt; {
+      row.forEach((cellValue) =&gt; {
+        if (typeof cellValue === 'string' &amp;&amp; cellValue.includes('drive.google.com')) {
+          cellValue.split(',').forEach((url, idx) =&gt; {
+            const match = url.trim().match(/[-\w]{25,}/);
+            if (match) {
+              try {
+                const file = DriveApp.getFileById(match[0]);
+                // 自動で「リンクを知っている全員（閲覧者）」に変更する
+                file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+                const currentName = file.getName();
+                if (!currentName.startsWith(target.prefix + '_')) {
+                  const extMatch = currentName.match(/\.[^.]+$/);
+                  const ext = extMatch ? extMatch[0].toLowerCase() : '.jpg';
+                  const timestampStr = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd_HHmmss');
+                  file.setName(`${target.prefix}_${timestampStr}_${rowIdx + 2}_${idx + 1}${ext}`);
+                }
+              } catch (e) {}
+            }
+          });
+        }
+      });
+    });
+  });
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4：新スプレッドシート＆新フォームURL登録パネル（コピペ反映ジェネレーター） -->
+                        <div class="bg-white border border-neutral-300 p-4 sm:p-6 space-y-6">
+                            <div class="border-b border-neutral-200 pb-2">
+                                <h4 class="text-sm font-serif font-bold text-ink">⚙ STEP 4：新しいスプレッドシート＆フォームURLを本物のHPへ反映する</h4>
+                                <p class="text-[11px] text-neutral-500 mt-0.5">トークンやAPIは不要です。新しいURLを入力すると、GitHubに貼り付けるだけの設定データ（JSON）が自動作成されます。</p>
+                            </div>
+
+                            <!-- 1. フォームURL設定（CASE 03と自動同期） -->
+                            <div class="space-y-3">
+                                <h5 class="font-semibold text-ink">① 新しいGoogleフォームの回答用URL</h5>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block font-semibold mb-1.5">NEWS投稿用フォームURL</label>
+                                        <input type="url" id="input-news-form-url-c4" oninput="syncFormUrlInputs('news', this.value)"
+                                               placeholder="https://docs.google.com/forms/d/e/..."
+                                               class="w-full border border-neutral-300 px-3 py-2 focus:border-ink focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block font-semibold mb-1.5">ギャラリー投稿用フォームURL</label>
+                                        <input type="url" id="input-gallery-form-url-c4" oninput="syncFormUrlInputs('gallery', this.value)"
+                                               placeholder="https://docs.google.com/forms/d/e/..."
+                                               class="w-full border border-neutral-300 px-3 py-2 focus:border-ink focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block font-semibold mb-1.5">ポップアップ投稿用フォームURL</label>
+                                        <input type="url" id="input-popup-form-url-c4" oninput="syncFormUrlInputs('popup', this.value)"
+                                               placeholder="https://docs.google.com/forms/d/e/..."
+                                               class="w-full border border-neutral-300 px-3 py-2 focus:border-ink focus:outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. 管理用スプレッドシート管理 -->
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h5 class="font-semibold text-ink">② 新しい管理用スプレッドシートの追加・切替</h5>
+                                    <button type="button" onclick="addSpreadsheetRow()"
+                                            class="text-[11px] border border-ink px-3 py-1.5 hover:bg-ink hover:text-white transition-colors font-medium">
+                                        ＋ 新しいスプレッドシートを追加
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-neutral-500">
+                                    ※新しく追加したシートは、必ず右上の「共有」を<strong>「リンクを知っている全員（閲覧者）」</strong>に設定してください。チェックを入れたシートが本番HPに反映されます。
+                                </p>
+                                <div id="spreadsheet-editor-rows" class="space-y-2.5">
+                                    <!-- JSで編集行が描画されます -->
+                                </div>
+                            </div>
+
+                            <!-- 保存・JSON生成ボタン -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-neutral-200">
+                                <button type="button" onclick="resetPortalUrls()" class="text-xs text-neutral-500 underline hover:text-ink">
+                                    初期設定のURLに戻す
+                                </button>
+                                <div class="flex items-center gap-3">
+                                    <span class="url-save-msg text-xs text-emerald-700 font-medium hidden">下のJSONを更新しました！</span>
+                                    <button type="button" onclick="saveAndGenerateConfig()"
+                                            class="bg-ink text-white text-xs px-6 py-2.5 font-medium hover:opacity-85 transition-opacity">
+                                        入力内容を反映＆貼り替え用JSONを生成
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 3. 全端末・本物のHP反映用 JSONジェネレーター（完全放置設計） -->
+                            <div class="bg-neutral-50 border-2 border-ink p-4 sm:p-5 space-y-4">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <div>
+                                        <span class="inline-block text-[10px] tracking-widest bg-ink text-white px-2 py-0.5 mb-1">GITHUB CONFIG GENERATOR</span>
+                                        <h5 class="font-serif font-bold text-sm text-ink">③ 本番HP（全端末）へ反映する手順</h5>
+                                        <p class="text-[11px] text-neutral-600 mt-1">
+                                            部活のGitHubアカウントにログインした状態で、下の<strong>「1. JSONをコピー」</strong>を押し、<strong>「2. GitHubの編集画面を開く」</strong>から全選択（Ctrl+A / Cmd+A）して貼り付け、緑の<strong>「Commit changes」</strong>を押すだけで完了です（約30秒で本番HPに反映されます）。
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- 生成された portal-config.json プレビュー -->
+                                <div class="relative">
+                                    <pre id="generated-config-json" class="bg-neutral-900 text-emerald-300 p-4 overflow-x-auto text-[11px] leading-relaxed font-mono select-all"></pre>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button type="button" onclick="copyCodeBlock('generated-config-json', this, '1. JSONをコピー')"
+                                            class="bg-ink text-white text-xs px-4 py-2.5 font-medium hover:opacity-85 transition-opacity">
+                                        1. JSONをコピー
+                                    </button>
+                                    <a id="github-edit-config-link"
+                                       href="https://github.com/penguin0o0/WV-HP-test-2/edit/main/portal-config.json"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="border border-ink bg-white text-ink text-xs px-4 py-2.5 font-medium hover:bg-ink hover:text-white transition-colors">
+                                        2. GitHubの portal-config.json 編集画面を開く ↗
+                                    </a>
+                                </div>
+
+                                <!-- 補足：GitHubリポジトリURLが違う場合の調整 -->
+                                <details class="text-[11px] text-neutral-500 pt-1">
+                                    <summary class="cursor-pointer hover:text-ink">GitHubリポジトリのURLを変更する場合（初回のみ）</summary>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2 bg-white p-3 border border-neutral-200">
+                                        <div>
+                                            <label class="block font-semibold text-neutral-700 mb-1">GitHubリポジトリURL</label>
+                                            <input type="url" id="input-gh-repo-url" oninput="updateGithubEditLink()"
+                                                   placeholder="https://github.com/アカウント名/リポジトリ名"
+                                                   class="w-full border border-neutral-300 px-2.5 py-1.5 font-mono text-[11px] focus:border-ink focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block font-semibold text-neutral-700 mb-1">ブランチ名</label>
+                                            <input type="text" id="input-gh-branch-name" oninput="updateGithubEditLink()"
+                                                   placeholder="main"
+                                                   class="w-full border border-neutral-300 px-2.5 py-1.5 font-mono text-[11px] focus:border-ink focus:outline-none">
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+
+                        <!-- 部の所有にする方法 -->
+                        <div class="bg-white border border-neutral-200 p-4 sm:p-5 space-y-1.5">
+                            <h4 class="font-serif font-semibold text-ink text-sm">💡 卒業で消えないよう「部の所有」にするコツ</h4>
+                            <p>
+                                個人アカウントで作ったまま卒業するとデータが消える恐れがあります。フォームとシートの右上「共有」から<strong>部の共通Googleアカウント</strong>を追加し、権限を<strong>「オーナー権限の譲渡」</strong>に変更しておくと安心です。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-neutral-200 bg-white mt-12">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
+            <span>KIT WANDERVOGEL CLUB — ADMIN PORTAL</span>
+            <a href="#section-update" class="hover:text-ink underline">ページ上部へ戻る ↑</a>
+        </div>
+    </footer>
+
+    <!-- 既存スプレッドシート削除確認ポップアップ（DELETE入力必須） -->
+    <div id="delete-sheet-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+        <div class="bg-white border border-ink max-w-md w-full p-6 space-y-4 shadow-lg" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+            <div class="flex items-start justify-between gap-3 border-b border-neutral-200 pb-3">
+                <div>
+                    <span class="inline-block text-[10px] tracking-widest bg-red-600 text-white px-2 py-0.5 mb-1">DANGER ZONE</span>
+                    <h3 id="delete-modal-title" class="text-base font-serif font-bold text-ink">スプレッドシートを削除しますか？</h3>
+                </div>
+                <button type="button" onclick="closeDeleteSheetModal()" class="text-neutral-400 hover:text-ink text-lg leading-none" aria-label="閉じる">✕</button>
+            </div>
+
+            <div class="space-y-2 text-xs text-neutral-700 leading-relaxed">
+                <p>以下の登録済みスプレッドシートを一覧から削除します。削除後に生成されるJSONをGitHubへ反映すると本番HPとの連携も解除されます。</p>
+                <div class="bg-neutral-100 border border-neutral-200 p-3 space-y-1">
+                    <p id="delete-target-sheet-name" class="font-bold text-ink"></p>
+                    <p id="delete-target-sheet-url" class="text-[11px] font-mono text-neutral-500 break-all"></p>
+                </div>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+                <label for="delete-confirm-input" class="block font-semibold text-ink">
+                    削除を実行するには、半角大文字で <code class="bg-red-50 text-red-700 border border-red-200 px-1.5 py-0.5 font-mono font-bold">DELETE</code> と入力してください
+                </label>
+                <input type="text" id="delete-confirm-input" oninput="handleDeleteConfirmInput()" autocomplete="off"
+                       placeholder="DELETE"
+                       class="w-full border border-neutral-300 px-3 py-2 font-mono text-sm tracking-wider focus:border-red-600 focus:outline-none">
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-100 text-xs">
+                <button type="button" onclick="closeDeleteSheetModal()"
+                        class="border border-neutral-300 px-4 py-2 hover:border-ink transition-colors">
+                    キャンセル
+                </button>
+                <button type="button" id="confirm-delete-sheet-btn" onclick="executeDeleteSheet()" disabled
+                        class="bg-red-600 text-white px-4 py-2 font-medium disabled:opacity-35 disabled:cursor-not-allowed hover:bg-red-700 transition-colors">
+                    完全に削除する
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'kit_wv_portal_config_v4';
+        const HP_BASE_PATH = './index.html';
+        let currentPortalConfig = null;
+        let pendingDeleteSheetIdx = null;
+
+        function extractSheetId(url) {
+            const m = String(url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            return m ? m[1] : '';
+        }
+
+        function buildHpUrlWithSheets() {
+            const ids = (currentPortalConfig.spreadsheets || [])
+                .filter(s => !s.isNew && s.selected !== false)
+                .map(s => extractSheetId(s.url))
+                .filter(Boolean);
+            return ids.length > 0 ? `${HP_BASE_PATH}?sheets=${encodeURIComponent(ids.join(','))}` : HP_BASE_PATH;
+        }
+
+        async function fetchRemotePortalConfig() {
+            try {
+                const fileName = window.DEFAULT_PORTAL_CONFIG.configFileName || 'portal-config.json';
+                const res = await fetch(`./${fileName}?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data.spreadsheets) && data.spreadsheets.length > 0) {
+                        return data;
+                    }
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function loadLocalPortalConfig() {
+            const fallback = JSON.parse(JSON.stringify(window.DEFAULT_PORTAL_CONFIG));
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return {
+                    githubRepoUrl: parsed.githubRepoUrl || fallback.githubRepoUrl,
+                    githubBranch: parsed.githubBranch || fallback.githubBranch,
+                    configFileName: fallback.configFileName,
+                    newsFormUrl: parsed.newsFormUrl || fallback.newsFormUrl,
+                    galleryFormUrl: parsed.galleryFormUrl || fallback.galleryFormUrl,
+                    popupFormUrl: parsed.popupFormUrl || fallback.popupFormUrl,
+                    spreadsheets: Array.isArray(parsed.spreadsheets) && parsed.spreadsheets.length > 0
+                        ? parsed.spreadsheets.map(s => ({
+                            name: s.name,
+                            url: s.url,
+                            selected: s.selected !== false,
+                            isNew: false
+                        }))
+                        : fallback.spreadsheets
+                };
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function renderPortalUI() {
+            const cfg = currentPortalConfig;
+            const newsBtn = document.getElementById('btn-open-news-form');
+            const galBtn = document.getElementById('btn-open-gallery-form');
+            const popupBtn = document.getElementById('btn-open-popup-form');
+            if (newsBtn) newsBtn.href = cfg.newsFormUrl;
+            if (galBtn) galBtn.href = cfg.galleryFormUrl;
+            if (popupBtn) popupBtn.href = cfg.popupFormUrl;
+
+            const headerHpLink = document.getElementById('header-hp-link');
+            if (headerHpLink) headerHpLink.href = buildHpUrlWithSheets();
+
+            const savedSheets = cfg.spreadsheets.filter(s => !s.isNew);
+            const listEl = document.getElementById('spreadsheet-links-list');
+            if (listEl) {
+                listEl.innerHTML = savedSheets.map(s => `
+                    <a href="${escapeAttr(s.url)}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 border border-neutral-300 bg-neutral-50 px-3.5 py-2 hover:border-ink hover:bg-white transition-colors font-medium">
+                        <span>📊 ${escapeHtml(s.name)}</span>
+                        ${s.selected !== false ? '<span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded">HP反映中</span>' : ''}
+                        <span class="text-neutral-400">↗</span>
+                    </a>
+                `).join('');
+            }
+
+            updateGeneratedConfigJson();
+            updateGithubEditLink();
+        }
+
+        function updateGeneratedConfigJson() {
+            const preEl = document.getElementById('generated-config-json');
+            if (!preEl) return;
+            const cleanPayload = {
+                newsFormUrl: currentPortalConfig.newsFormUrl,
+                galleryFormUrl: currentPortalConfig.galleryFormUrl,
+                popupFormUrl: currentPortalConfig.popupFormUrl,
+                spreadsheets: currentPortalConfig.spreadsheets
+                    .filter(s => !s.isNew && s.url)
+                    .map(s => ({
+                        name: s.name,
+                        url: s.url,
+                        selected: s.selected !== false
+                    }))
+            };
+            preEl.textContent = JSON.stringify(cleanPayload, null, 2);
+        }
+
+        function updateGithubEditLink() {
+            const repoInput = document.getElementById('input-gh-repo-url');
+            const branchInput = document.getElementById('input-gh-branch-name');
+            const linkEl = document.getElementById('github-edit-config-link');
+            if (!linkEl) return;
+
+            const repoUrl = (repoInput && repoInput.value.trim()) || currentPortalConfig.githubRepoUrl || window.DEFAULT_PORTAL_CONFIG.githubRepoUrl;
+            const branch = (branchInput && branchInput.value.trim()) || currentPortalConfig.githubBranch || 'main';
+            const fileName = window.DEFAULT_PORTAL_CONFIG.configFileName || 'portal-config.json';
+
+            currentPortalConfig.githubRepoUrl = repoUrl.replace(/\/+$/, '');
+            currentPortalConfig.githubBranch = branch;
+
+            linkEl.href = `${currentPortalConfig.githubRepoUrl}/edit/${encodeURIComponent(branch)}/${fileName}`;
+        }
+
+        function syncFormUrlInputs(type, val) {
+            const pairIds = {
+                news: ['input-news-form-url', 'input-news-form-url-c4'],
+                gallery: ['input-gallery-form-url', 'input-gallery-form-url-c4'],
+                popup: ['input-popup-form-url', 'input-popup-form-url-c4']
+            };
+            (pairIds[type] || []).forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
+        }
+
+        function renderUrlEditorRows() {
+            const cfg = currentPortalConfig;
+            syncFormUrlInputs('news', cfg.newsFormUrl || '');
+            syncFormUrlInputs('gallery', cfg.galleryFormUrl || '');
+            syncFormUrlInputs('popup', cfg.popupFormUrl || '');
+
+            const repoInput = document.getElementById('input-gh-repo-url');
+            const branchInput = document.getElementById('input-gh-branch-name');
+            if (repoInput) repoInput.value = cfg.githubRepoUrl || window.DEFAULT_PORTAL_CONFIG.githubRepoUrl;
+            if (branchInput) branchInput.value = cfg.githubBranch || 'main';
+
+            const savedCount = cfg.spreadsheets.filter(s => !s.isNew).length;
+            const container = document.getElementById('spreadsheet-editor-rows');
+            container.innerHTML = cfg.spreadsheets.map((s, idx) => {
+                if (s.isNew) {
+                    return `
+                        <div class="sheet-edit-row flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-amber-50/50 p-2.5 border border-amber-300" data-is-new="true">
+                            <input type="text" value="${escapeAttr(s.name)}" placeholder="シート名（例：2026年度新歓シート）"
+                                   class="sheet-name-input sm:w-1/3 border border-neutral-300 bg-white px-2.5 py-1.5 focus:border-ink focus:outline-none">
+                            <input type="url" value="${escapeAttr(s.url)}" placeholder="https://docs.google.com/spreadsheets/d/..."
+                                   class="sheet-url-input flex-1 border border-neutral-300 bg-white px-2.5 py-1.5 focus:border-ink focus:outline-none">
+                            <button type="button" onclick="cancelNewSpreadsheetRow(${idx})"
+                                    class="text-[11px] text-neutral-600 border border-neutral-300 bg-white px-2.5 py-1.5 hover:border-ink shrink-0">
+                                取消
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    const isActive = s.selected !== false;
+                    return `
+                        <div class="sheet-edit-row flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-neutral-50 p-2.5 border border-neutral-200" data-is-new="false" data-selected="${isActive}">
+                            <label class="inline-flex items-center gap-1.5 text-[11px] font-medium cursor-pointer shrink-0 bg-white border border-neutral-200 px-2.5 py-1.5">
+                                <input type="checkbox" ${isActive ? 'checked' : ''} onchange="toggleSheetSelected(${idx}, this.checked)" class="accent-ink">
+                                <span>HPに反映</span>
+                            </label>
+                            <div class="sm:w-1/4 flex items-center gap-1.5 bg-white border border-neutral-200 px-2.5 py-1.5 text-neutral-600">
+                                <input type="text" value="${escapeAttr(s.name)}" readonly tabindex="-1"
+                                       class="sheet-name-input w-full bg-transparent text-neutral-700 cursor-default focus:outline-none">
+                            </div>
+                            <div class="flex-1 flex items-center gap-2 border border-neutral-200 bg-white px-2.5 py-1.5">
+                                <input type="url" value="${escapeAttr(s.url)}" readonly tabindex="-1"
+                                       class="sheet-url-input w-full bg-transparent text-neutral-500 cursor-default focus:outline-none">
+                            </div>
+                            ${savedCount > 1 ? `
+                                <button type="button" onclick="openDeleteSheetModal(${idx})" title="このスプレッドシートを削除"
+                                        aria-label="${escapeAttr(s.name)}を削除"
+                                        class="w-8 h-8 flex items-center justify-center border border-red-300 bg-white text-red-600 font-bold text-base leading-none hover:bg-red-600 hover:text-white transition-colors shrink-0 self-end sm:self-center">
+                                    −
+                                </button>
+                            ` : `
+                                <span class="text-[10px] text-neutral-400 px-2 shrink-0 self-end sm:self-center">必須</span>
+                            `}
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function toggleSheetSelected(idx, checked) {
+            if (currentPortalConfig.spreadsheets[idx]) {
+                currentPortalConfig.spreadsheets[idx].selected = checked;
+                persistCurrentConfig();
+                renderPortalUI();
+            }
+        }
+
+        function addSpreadsheetRow() {
+            syncEditorInputsToMemory(true);
+            currentPortalConfig.spreadsheets.push({
+                name: "",
+                url: "",
+                selected: true,
+                isNew: true
+            });
+            renderUrlEditorRows();
+        }
+
+        function cancelNewSpreadsheetRow(idx) {
+            syncEditorInputsToMemory(true);
+            if (currentPortalConfig.spreadsheets[idx] && currentPortalConfig.spreadsheets[idx].isNew) {
+                currentPortalConfig.spreadsheets.splice(idx, 1);
+                renderUrlEditorRows();
+            }
+        }
+
+        function openDeleteSheetModal(idx) {
+            const target = currentPortalConfig.spreadsheets[idx];
+            if (!target || target.isNew) return;
+            pendingDeleteSheetIdx = idx;
+
+            document.getElementById('delete-target-sheet-name').textContent = target.name;
+            document.getElementById('delete-target-sheet-url').textContent = target.url;
+
+            const confirmInput = document.getElementById('delete-confirm-input');
+            const confirmBtn = document.getElementById('confirm-delete-sheet-btn');
+            confirmInput.value = '';
+            confirmBtn.disabled = true;
+
+            document.getElementById('delete-sheet-modal').classList.remove('hidden');
+            setTimeout(() => confirmInput.focus(), 50);
+        }
+
+        function closeDeleteSheetModal() {
+            pendingDeleteSheetIdx = null;
+            document.getElementById('delete-sheet-modal').classList.add('hidden');
+        }
+
+        function handleDeleteConfirmInput() {
+            const val = document.getElementById('delete-confirm-input').value.trim();
+            document.getElementById('confirm-delete-sheet-btn').disabled = (val !== 'DELETE');
+        }
+
+        function executeDeleteSheet() {
+            const val = document.getElementById('delete-confirm-input').value.trim();
+            if (val !== 'DELETE' || pendingDeleteSheetIdx === null) return;
+
+            const savedCount = currentPortalConfig.spreadsheets.filter(s => !s.isNew).length;
+            if (savedCount <= 1) {
+                closeDeleteSheetModal();
+                return;
+            }
+
+            currentPortalConfig.spreadsheets.splice(pendingDeleteSheetIdx, 1);
+            const remainingSaved = currentPortalConfig.spreadsheets.filter(s => !s.isNew);
+            if (remainingSaved.length > 0 && !remainingSaved.some(s => s.selected !== false)) {
+                remainingSaved[0].selected = true;
+            }
+
+            persistCurrentConfig();
+            closeDeleteSheetModal();
+            renderPortalUI();
+            renderUrlEditorRows();
+        }
+
+        function syncEditorInputsToMemory(keepEmptyNewRows = false) {
+            const newsUrl = document.getElementById('input-news-form-url').value.trim();
+            const galUrl = document.getElementById('input-gallery-form-url').value.trim();
+            const popupUrl = document.getElementById('input-popup-form-url').value.trim();
+            const rows = document.querySelectorAll('.sheet-edit-row');
+            const sheets = [];
+            rows.forEach((row, i) => {
+                const isNew = row.getAttribute('data-is-new') === 'true';
+                const rawName = row.querySelector('.sheet-name-input').value.trim();
+                const url = row.querySelector('.sheet-url-input').value.trim();
+                if (isNew) {
+                    if (url) {
+                        sheets.push({
+                            name: rawName || `管理用スプレッドシート ${i + 1}`,
+                            url,
+                            selected: true,
+                            isNew: keepEmptyNewRows ? true : false
+                        });
+                    } else if (keepEmptyNewRows) {
+                        sheets.push({ name: rawName, url: "", selected: true, isNew: true });
+                    }
+                } else if (url) {
+                    const isSelected = row.getAttribute('data-selected') !== 'false';
+                    sheets.push({
+                        name: rawName || `管理用スプレッドシート ${i + 1}`,
+                        url,
+                        selected: isSelected,
+                        isNew: false
+                    });
+                }
+            });
+            currentPortalConfig.newsFormUrl = newsUrl || window.DEFAULT_PORTAL_CONFIG.newsFormUrl;
+            currentPortalConfig.galleryFormUrl = galUrl || window.DEFAULT_PORTAL_CONFIG.galleryFormUrl;
+            currentPortalConfig.popupFormUrl = popupUrl || window.DEFAULT_PORTAL_CONFIG.popupFormUrl;
+            if (sheets.length > 0) {
+                currentPortalConfig.spreadsheets = sheets;
+            }
+        }
+
+        function persistCurrentConfig() {
+            const toSave = {
+                githubRepoUrl: currentPortalConfig.githubRepoUrl,
+                githubBranch: currentPortalConfig.githubBranch,
+                newsFormUrl: currentPortalConfig.newsFormUrl,
+                galleryFormUrl: currentPortalConfig.galleryFormUrl,
+                popupFormUrl: currentPortalConfig.popupFormUrl,
+                spreadsheets: currentPortalConfig.spreadsheets
+                    .filter(s => !s.isNew && s.url)
+                    .map(s => ({
+                        name: s.name,
+                        url: s.url,
+                        selected: s.selected !== false
+                    }))
+            };
+            try {
+                if (typeof window !== 'undefined' && window.localStorage) {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+                }
+            } catch (e) {}
+            return toSave;
+        }
+
+        function saveAndGenerateConfig() {
+            syncEditorInputsToMemory(false);
+            persistCurrentConfig();
+            renderPortalUI();
+            renderUrlEditorRows();
+
+            const msgs = document.querySelectorAll('.url-save-msg');
+            msgs.forEach(msg => {
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 4000);
+            });
+        }
+
+        function resetPortalUrls() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            currentPortalConfig = loadLocalPortalConfig();
+            renderPortalUI();
+            renderUrlEditorRows();
+        }
+
+        function copyCodeBlock(blockId, btn, defaultLabel) {
+            const codeEl = document.getElementById(blockId);
+            if (!codeEl || !btn) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeEl.textContent;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            btn.textContent = 'コピーしました！';
+            setTimeout(() => { btn.textContent = defaultLabel; }, 2000);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/"/g, '&quot;');
+        }
+
+        function toggleTroubleCase(panelId, btn) {
+            const panel = document.getElementById(panelId);
+            if (!panel || !btn) return;
+            const isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !isHidden);
+            btn.setAttribute('aria-expanded', String(isHidden));
+            const icon = btn.querySelector('.case-icon');
+            if (icon) icon.textContent = isHidden ? '−' : '＋';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            currentPortalConfig = loadLocalPortalConfig();
+            renderPortalUI();
+            renderUrlEditorRows();
+
+            const remoteCfg = await fetchRemotePortalConfig();
+            if (remoteCfg) {
+                currentPortalConfig = {
+                    ...currentPortalConfig,
+                    newsFormUrl: remoteCfg.newsFormUrl || currentPortalConfig.newsFormUrl,
+                    galleryFormUrl: remoteCfg.galleryFormUrl || currentPortalConfig.galleryFormUrl,
+                    popupFormUrl: remoteCfg.popupFormUrl || currentPortalConfig.popupFormUrl,
+                    spreadsheets: remoteCfg.spreadsheets.map(s => ({
+                        name: s.name,
+                        url: s.url,
+                        selected: s.selected !== false,
+                        isNew: false
+                    }))
+                };
+                persistCurrentConfig();
+                renderPortalUI();
+                renderUrlEditorRows();
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('delete-sheet-modal');
+                    if (modal && !modal.classList.contains('hidden')) {
+                        closeDeleteSheetModal();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
